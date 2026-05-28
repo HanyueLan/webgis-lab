@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>WebGIS Dashboard</title>
+  </head>
+
+  <body>
+    <calcite-shell content-behind>
+      <calcite-navigation slot="header">
+        <calcite-navigation-logo
+          slot="logo"
+          heading="我的 WebGIS 应用"
+          description="v 1.0">
+        </calcite-navigation-logo>
+      </calcite-navigation>
+
+      <calcite-shell-panel slot="panel-start" display-mode="float">
+        <calcite-action-bar slot="action-bar">
+          <calcite-action data-action-id="layers" text="图层" icon="layers" active></calcite-action>
+          <calcite-action data-action-id="legend" text="图例" icon="legend"></calcite-action>
+          <calcite-action data-action-id="sketch" text="画笔" icon="pencil"></calcite-action>
+        </calcite-action-bar>
+
+        <calcite-panel heading="图层管理" data-panel-id="layers">
+          <div id="layerListDiv" class="panel-content"></div>
+        </calcite-panel>
+
+        <calcite-panel heading="图例" data-panel-id="legend" closed>
+          <div id="legendDiv" class="panel-content"></div>
+        </calcite-panel>
+
+        <calcite-panel heading="绘制工具" data-panel-id="sketch" closed>
+          <div id="sketchDiv" class="panel-content"></div>
+        </calcite-panel>
+      </calcite-shell-panel>
+
+      <div id="viewDiv"></div>
+
+      <div id="queryPanel">
+        <div class="query-title">属性查询 · 震级阈值</div>
+
+        <input
+          type="range"
+          id="magSlider"
+          min="2.5"
+          max="7.0"
+          step="0.1"
+          value="4.5"
+        />
+
+        <div class="slider-labels">
+          <span>≥ 2.5</span>
+          <span id="magValue">M ≥ 4.5</span>
+          <span>7.0</span>
+        </div>
+
+        <div id="resultText">符合条件: --</div>
+      </div>
+    </calcite-shell>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

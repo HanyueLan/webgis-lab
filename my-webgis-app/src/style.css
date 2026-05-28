@@ -1,0 +1,84 @@
+@import "@esri/calcite-components/main.css";
+@import "@arcgis/core/assets/esri/themes/dark/main.css";
+
+html,
+body,
+calcite-shell,
+#viewDiv {
+  padding: 0;
+  margin: 0;
+  height: 100%;
+  width: 100%;
+}
+
+#viewDiv {
+  position: relative;
+}
+
+.panel-content {
+  padding: 10px;
+}
+
+#infoDiv {
+  position: absolute;
+  bottom: 30px;
+  right: 20px;
+  z-index: 99;
+  width: 280px;
+  background: rgba(30, 30, 30, 0.95);
+  color: white;
+  padding: 14px;
+  border-radius: 6px;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+}
+
+#infoDiv h3 {
+  margin: 0 0 8px 0;
+  color: #7dd3fc;
+}
+
+#infoDiv p {
+  margin: 6px 0;
+}
+
+#queryPanel {
+  position: absolute;
+  top: 95px;
+  right: 20px;
+  background: white;
+  padding: 16px 20px;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  z-index: 100;
+  font-family: "Microsoft YaHei", Arial, sans-serif;
+  min-width: 260px;
+}
+
+.query-title {
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: #1f4e79;
+}
+
+#magSlider {
+  width: 100%;
+}
+
+.slider-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #666;
+}
+
+#magValue {
+  font-weight: bold;
+  color: #b91c1c;
+}
+
+#resultText {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #2e8b57;
+}

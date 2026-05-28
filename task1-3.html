@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Task 1.3 常用组件</title>
+
+  <link rel="stylesheet" href="https://js.arcgis.com/4.31/esri/themes/dark/main.css" />
+  <script src="https://js.arcgis.com/4.31/"></script>
+
+  <style>
+    html, body, #viewDiv {
+      padding: 0;
+      margin: 0;
+      height: 100%;
+      width: 100%;
+    }
+  </style>
+
+  <script>
+    require([
+      "esri/config",
+      "esri/Map",
+      "esri/views/MapView",
+      "esri/widgets/Home",
+      "esri/widgets/Search",
+      "esri/widgets/Legend",
+      "esri/widgets/ScaleBar",
+      "esri/widgets/BasemapGallery",
+      "esri/widgets/BasemapGallery/support/LocalBasemapsSource",
+      "esri/Basemap"
+    ], function(
+      esriConfig,
+      Map,
+      MapView,
+      Home,
+      Search,
+      Legend,
+      ScaleBar,
+      BasemapGallery,
+      LocalBasemapsSource,
+      Basemap
+    ) {
+
+      esriConfig.apiKey = "AAPTak7ovIo8owfrauVfeZVSI6w..z6ejEPwEngGeWZviTS6BJX0VCeWXRXzoRm7z91vtbhRxa4OFpMgebs8p05wzxs3fCoxeIaBFzypPMiLhdGMiS0p-4SBjsGu4Nq6O5AfvNj8r0if8PTqnYWsTIJRB6O-iEGQYM86YoKeykkNrQy3OOLzKD2sq1_jsTdOV3LIEbwcRjkdtIWT3n8_SGQ-xaVPOh-9mLwrndn7Ug4F4gfj7JaslKIiZgkkeP96WWlIZ5Zwhwg6VsfZMtidveVk.AT1_9OYPz72Q";
+
+      const map = new Map({
+        basemap: "arcgis-topographic"
+      });
+
+      const view = new MapView({
+        container: "viewDiv",
+        map: map,
+        center: [116.4, 39.9],
+        zoom: 10
+      });
+
+      // Home：回到初始视角
+      const homeWidget = new Home({
+        view: view
+      });
+      view.ui.add(homeWidget, "top-left");
+
+      // Search：地名搜索
+      const searchWidget = new Search({
+        view: view,
+        placeholder: "输入地名或地址"
+      });
+      view.ui.add(searchWidget, "top-right");
+
+      // BasemapGallery：底图切换
+      const basemaps = [
+        Basemap.fromId("arcgis-topographic"),
+        Basemap.fromId("arcgis-streets"),
+        Basemap.fromId("arcgis-imagery"),
+        Basemap.fromId("arcgis-dark-gray"),
+        Basemap.fromId("arcgis-light-gray"),
+        Basemap.fromId("arcgis-navigation")
+      ];
+
+      const basemapGallery = new BasemapGallery({
+        view: view,
+        source: new LocalBasemapsSource({
+          basemaps: basemaps
+        })
+      });
+      view.ui.add(basemapGallery, "top-right");
+
+      // ScaleBar：比例尺
+      const scaleBar = new ScaleBar({
+        view: view,
+        unit: "metric"
+      });
+      view.ui.add(scaleBar, "bottom-left");
+
+      // Legend：图例
+      const legend = new Legend({
+        view: view
+      });
+      view.ui.add(legend, "bottom-right");
+
+    });
+  </script>
+</head>
+
+<body>
+  <div id="viewDiv"></div>
+</body>
+</html>

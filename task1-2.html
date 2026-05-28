@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>Basemap Gallery</title>
+
+  <link rel="stylesheet" href="https://js.arcgis.com/4.31/esri/themes/dark/main.css" />
+  <script src="https://js.arcgis.com/4.31/"></script>
+
+  <style>
+    html, body, #viewDiv {
+      padding: 0;
+      margin: 0;
+      height: 100%;
+      width: 100%;
+    }
+  </style>
+
+  <script>
+    require([
+      "esri/config",
+      "esri/Map",
+      "esri/views/MapView",
+      "esri/widgets/BasemapGallery",
+      "esri/widgets/BasemapGallery/support/LocalBasemapsSource",
+      "esri/Basemap"
+    ], function(esriConfig, Map, MapView, BasemapGallery, LocalBasemapsSource, Basemap) {
+
+      esriConfig.apiKey = "AAPTaqa9s2N6VOZJvFG3Ebi4T7w..fSxzZx86njo_43cK2copQRLKx-O88DYLPzHjibPpjub_yLW1N5oXYRVOaE3gtOGE1I7O0w_Ukpr-5zDDRP255x3nstOnEHLKnRsMOLT6CK4I3Bk3iTCFQPlgsEIK8KdUW9W1_r2MXRANGk5vtJNCXLnLr1Pym5o8QtxfrxsqBe40WpP73g5o-zK-D-qCwjnwwwnLpJcy4yiKcj85_3cYncv0R7bJ9RRd2aRZ7qmQns3ZtuV1AX8GZ2l46nE.AT1_9OYPz72Q";
+
+      const map = new Map({
+        basemap: "arcgis-topographic"
+      });
+
+      const view = new MapView({
+        container: "viewDiv",
+        map: map,
+        center: [116.4, 39.9],
+        zoom: 10
+      });
+
+      const basemaps = [
+        Basemap.fromId("arcgis-topographic"),
+        Basemap.fromId("arcgis-streets"),
+        Basemap.fromId("arcgis-imagery"),
+        Basemap.fromId("arcgis-dark-gray"),
+        Basemap.fromId("arcgis-light-gray"),
+        Basemap.fromId("arcgis-navigation")
+      ];
+
+      const basemapGallery = new BasemapGallery({
+        view: view,
+        source: new LocalBasemapsSource({
+          basemaps: basemaps
+        })
+      });
+
+      view.ui.add(basemapGallery, {
+        position: "top-right"
+      });
+
+    });
+  </script>
+</head>
+
+<body>
+  <div id="viewDiv"></div>
+</body>
+</html>
